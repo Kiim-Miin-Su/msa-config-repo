@@ -1,6 +1,19 @@
 # application.yml — "모든" Config Client 에게 공통으로 배달된다.
 # 파일 이름이 application.yml 이면 spring.application.name 과 무관하게 전원 공통.
 
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Kiim-Miin-Su/msa-config-repo.git
+          default-label: main
+
+server:
+  port: 8888
+
 eureka:
   client:
     service-url:
