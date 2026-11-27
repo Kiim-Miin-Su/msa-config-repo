@@ -1,9 +1,6 @@
 # order-service.yml — spring.application.name=order-service 인 서비스에게만 배달된다.
 server:
   port: 8080
-  tomcat:
-    threads:
-      max: 5
 
 spring:
   # 서비스마다 자기만의 DB를 갖는다 (Database per Service)
@@ -40,3 +37,20 @@ management:
   health:
     circuitbreakers:
       enabled: true
+
+# Feign 훔쳐보기 창구.
+# logger-level: full = 요청/응답의 라인, 헤더, 바디까지 전부 기록
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:          # 모든 Feign 클라이언트 공통 (특정 클라이언트만 하려면 default 대신 이름)
+            logger-level: full
+            connect-timeout: 1000
+            read-timeout: 3000
+
+# ⚠️ 짝꿍 설정 — Feign 로그는 DEBUG 레벨로 찍힌다. 이게 없으면 아무것도 안 보인다 (자주 겪는 문제 ④)
+logging:
+  level:
+    com.growmighty.lectures.firstday.order.infrastructure.client: DEBUG
