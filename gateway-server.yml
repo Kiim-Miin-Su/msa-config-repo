@@ -45,8 +45,12 @@ spring:
               uri: lb://user-service
               predicates:
                 - Path=/users/**
+            - id: concierge-route
+              uri: http://localhost:8087
+              predicates:
+                - Path=/concierge/**
           httpclient:
-            response-timeout: 10s
+            response-timeout: 3s
 
 # 공통(application.yml)의 refresh 노출에 gateway 엔드포인트를 더한다.
 management:
